@@ -1,0 +1,124 @@
+/* ============================================================
+   YOUNGHO JEA — Portfolio 2026
+   Deck design system · 1280×720 · light / indigo-navy
+   ============================================================ */
+
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
+
+:root {
+  /* palette (rooted in source deck) */
+  --bg:        #F7F8FA;
+  --surface:   #FFFFFF;
+  --surface-2: #F2F4F7;
+  --ink:       #0C1322;
+  --ink-2:     #1E293B;
+  --slate:     #5A6677;
+  --slate-2:   #8A95A6;
+  --line:      #E6E9EF;
+  --line-2:    #D6DBE4;
+
+  --indigo:    #635BFF;
+  --indigo-700:#4B45CC;
+  --indigo-50: #EEEDFF;
+  --indigo-100:#E0DEFF;
+  --amber:     #F59E0B;
+  --amber-50:  #FEF3DC;
+  --emerald:   #0EA56A;
+  --emerald-50:#DCF6EC;
+  --rose:      #E5484D;
+
+  --ink-grad: linear-gradient(135deg, #1A2235 0%, #0C1322 100%);
+  --indigo-grad: linear-gradient(135deg, #6E66FF 0%, #4B45CC 100%);
+
+  /* type */
+  --font: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --r-lg: 20px;
+  --r:    14px;
+  --r-sm: 9px;
+
+  --shadow-sm: 0 1px 2px rgba(12,19,34,.04), 0 1px 3px rgba(12,19,34,.06);
+  --shadow:    0 4px 12px rgba(12,19,34,.06), 0 1px 3px rgba(12,19,34,.05);
+  --shadow-lg: 0 18px 50px rgba(12,19,34,.12), 0 4px 14px rgba(12,19,34,.07);
+
+  --pad: 68px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+deck-stage:not(:defined) { visibility: hidden; }
+deck-stage { background: var(--bg); }
+
+body { background: #0c0f15; font-family: var(--font); }
+
+section {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+
+/* ---------- shared text ---------- */
+.mono { font-family: var(--mono); }
+.u-ind { color: var(--indigo); }
+.u-amber { color: var(--amber); }
+.u-slate { color: var(--slate); }
+
+/* ---------- slide scaffold ---------- */
+.slide { position: absolute; inset: 0; padding: var(--pad); display: flex; flex-direction: column; }
+
+/* top chrome: breadcrumb + page meta */
+.chrome { display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; }
+.crumb { font-family: var(--mono); font-size: 13px; letter-spacing: 0.14em; color: var(--slate-2); text-transform: uppercase; display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+.crumb b { color: var(--indigo); font-weight: 600; }
+.crumb .sq { width: 7px; height: 7px; background: var(--indigo); display: inline-block; border-radius: 2px; }
+.page-meta { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; color: var(--slate-2); display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+.page-meta .pg { color: var(--ink); font-weight: 500; }
+.page-meta .nm { color: var(--slate-2); }
+
+/* eyebrow / kicker */
+.kicker { font-family: var(--mono); font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--indigo); font-weight: 600; display: inline-flex; align-items: center; gap: 10px; }
+.kicker::before { content: ""; width: 24px; height: 2px; background: var(--indigo); border-radius: 2px; }
+
+.h-title { font-size: 46px; font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; color: var(--ink); }
+.h-sub { font-size: 17px; color: var(--slate); line-height: 1.5; font-weight: 400; }
+
+/* section header block (interior slides) */
+.sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 26px; }
+.sec-head .t { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+.sec-head .d { font-size: 15px; color: var(--slate); margin-top: 7px; line-height: 1.45; max-width: 720px; }
+
+/* ---------- chips / tags / badges ---------- */
+.chip { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.01em; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: 100px; padding: 6px 13px; white-space: nowrap; box-shadow: var(--shadow-sm); }
+.chip .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--indigo); }
+
+.pill { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; padding: 7px 15px; border-radius: 100px; white-space: nowrap; }
+.pill.award { background: var(--amber-50); color: #9A6700; }
+.pill.role { background: var(--indigo-50); color: var(--indigo-700); }
+.pill.ink { background: var(--ink); color: #fff; }
+
+.tag { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.07em; text-transform: uppercase; padding: 3px 9px; border-radius: 5px; background: var(--surface-2); color: var(--slate); white-space: nowrap; }
+.tag.ind { background: var(--indigo-50); color: var(--indigo-700); }
+.tag.mine { background: var(--ink); color: #fff; }
+
+/* ---------- generic cards ---------- */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow-sm); }
+
+/* ---------- metric ---------- */
+.metric .n { font-size: 40px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+.metric .l { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--slate-2); margin-top: 8px; }
+
+/* ---------- footer rule ---------- */
+.spacer { flex: 1; }
+
+/* entrance: visible base, animate from hidden, gated on active + motion-ok */
+@media (prefers-reduced-motion: no-preference) {
+  [data-deck-active] .anim { animation: rise .55s cubic-bezier(.2,.7,.2,1) both; }
+  [data-deck-active] .anim-2 { animation: rise .55s cubic-bezier(.2,.7,.2,1) .08s both; }
+  [data-deck-active] .anim-3 { animation: rise .55s cubic-bezier(.2,.7,.2,1) .16s both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+}
